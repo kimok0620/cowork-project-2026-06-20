@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>여정연구소 | 취향 기반 여행 예약</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="여정연구소 홈">
+        <span class="brand-mark">Y</span>
+        <span>여정연구소</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" data-nav-toggle>
+        <i data-lucide="menu"></i>
+      </button>
+
+      <nav class="main-nav" data-nav>
+        <a href="#destinations">여행지</a>
+        <a href="#plans">추천 일정</a>
+        <a href="#packages">패키지</a>
+        <a href="#journal">가이드</a>
+        <button class="nav-login" type="button" data-login-open>
+          <i data-lucide="user-round"></i>
+          <span data-login-label>로그인</span>
+        </button>
+        <a class="nav-booking" href="#booking">상담 예약</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="login-trigger" type="button" data-login-open>
+          <i data-lucide="user-round"></i>
+          <span data-login-label>로그인</span>
+        </button>
+        <a class="header-action" href="#booking">
+          <i data-lucide="calendar-check"></i>
+          <span>상담 예약</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Tailored travel studio</p>
+          <h1 id="hero-title">여정연구소</h1>
+          <p class="hero-copy">
+            취향, 계절, 이동 동선을 함께 설계해 휴식과 탐험의 균형이 맞는 여행을 제안합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking">
+              <i data-lucide="search"></i>
+              <span>여행 찾기</span>
+            </a>
+            <a class="btn btn-ghost" href="#plans">
+              <i data-lucide="map"></i>
+              <span>일정 보기</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="서비스 지표">
+          <div>
+            <strong>38</strong>
+            <span>큐레이션 도시</span>
+          </div>
+          <div>
+            <strong>4.9</strong>
+            <span>여행자 평점</span>
+          </div>
+          <div>
+            <strong>72h</strong>
+            <span>일정 설계</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-panel" id="booking" aria-label="여행 검색">
+        <form class="search-form" data-search-form>
+          <label>
+            <span>목적지</span>
+            <input name="destination" type="text" placeholder="예: 교토, 발리, 파리" autocomplete="off" />
+          </label>
+          <label>
+            <span>출발일</span>
+            <input name="date" type="date" />
+          </label>
+          <label>
+            <span>인원</span>
+            <select name="travelers">
+              <option value="1">1명</option>
+              <option value="2" selected>2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명 이상</option>
+            </select>
+          </label>
+          <label>
+            <span>여행 스타일</span>
+            <select name="style">
+              <option value="relax">휴식</option>
+              <option value="food">미식</option>
+              <option value="culture">문화</option>
+              <option value="nature">자연</option>
+            </select>
+          </label>
+          <button class="search-button" type="submit" aria-label="검색">
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+        <p class="search-result" data-search-result>오늘 예약 가능한 맞춤 여행 24개를 확인할 수 있습니다.</p>
+      </section>
+
+      <section class="section destinations" id="destinations" aria-labelledby="destinations-title">
+        <div class="section-heading">
+          <p class="eyebrow">Destinations</p>
+          <h2 id="destinations-title">지금 가장 좋은 여행지</h2>
+          <p>계절감과 이동 편의, 현지 경험의 밀도를 기준으로 고른 도시입니다.</p>
+        </div>
+
+        <div class="filter-bar" aria-label="여행지 필터">
+          <button class="filter-chip is-active" type="button" data-filter="all">전체</button>
+          <button class="filter-chip" type="button" data-filter="city">도시</button>
+          <button class="filter-chip" type="button" data-filter="beach">휴양</button>
+          <button class="filter-chip" type="button" data-filter="nature">자연</button>
+        </div>
+
+        <div class="destination-grid">
+          <article class="destination-card" data-category="city">
+            <img
+              src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85"
+              alt="교토의 전통 거리와 벚꽃 풍경"
+            />
+            <div class="card-body">
+              <div>
+                <p class="card-kicker">Japan</p>
+                <h3>교토 문화 산책</h3>
+              </div>
+              <p>료칸, 찻집, 오래된 골목을 천천히 잇는 4박 5일 일정.</p>
+              <span class="price">₩1,280,000부터</span>
+            </div>
+          </article>
+
+          <article class="destination-card" data-category="beach">
+            <img
+              src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85"
+              alt="발리의 야자수와 푸른 바다"
+            />
+            <div class="card-body">
+              <div>
+                <p class="card-kicker">Indonesia</p>
+                <h3>발리 리트리트</h3>
+              </div>
+              <p>해변 리조트, 요가, 우붓 숲길을 묶은 휴식 중심 코스.</p>
+              <span class="price">₩1,560,000부터</span>
+            </div>
+          </article>
+
+          <article class="destination-card" data-category="city">
+            <img
+              src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85"
+              alt="파리 에펠탑과 세느강 풍경"
+            />
+            <div class="card-body">
+              <div>
+                <p class="card-kicker">France</p>
+                <h3>파리 아틀리에</h3>
+              </div>
+              <p>미술관, 와인바, 디자인 숍을 연결하는 취향형 도시 여행.</p>
+              <span class="price">₩2,340,000부터</span>
+            </div>
+          </article>
+
+          <article class="destination-card" data-category="nature">
+            <img
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"
+              alt="호수와 산이 보이는 스위스 자연 풍경"
+            />
+            <div class="card-body">
+              <div>
+                <p class="card-kicker">Switzerland</p>
+                <h3>스위스 레이크 루트</h3>
+              </div>
+              <p>열차, 호숫가 마을, 알프스 전망 숙소를 담은 자연 코스.</p>
+              <span class="price">₩3,180,000부터</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section planner" id="plans" aria-labelledby="plans-title">
+        <div class="planner-media">
+          <img
+            src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1200&q=85"
+            alt="산토리니의 하얀 건물과 푸른 바다"
+          />
+        </div>
+        <div class="planner-content">
+          <p class="eyebrow">Signature route</p>
+          <h2 id="plans-title">산토리니 3일 추천 일정</h2>
+          <p>
+            도착 시간과 체력 소모를 고려해 이동을 줄이고, 석양과 해안 산책을 가장 좋은 시간대에 배치했습니다.
+          </p>
+
+          <div class="day-tabs" role="tablist" aria-label="일차별 일정">
+            <button class="day-tab is-active" type="button" role="tab" aria-selected="true" data-day="1">1일차</button>
+            <button class="day-tab" type="button" role="tab" aria-selected="false" data-day="2">2일차</button>
+            <button class="day-tab" type="button" role="tab" aria-selected="false" data-day="3">3일차</button>
+          </div>
+
+          <div class="itinerary" data-itinerary>
+            <article class="itinerary-item">
+              <time>15:00</time>
+              <div>
+                <h3>피라 체크인</h3>
+                <p>칼데라 전망 숙소에서 짐을 풀고 첫 산책을 시작합니다.</p>
+              </div>
+            </article>
+            <article class="itinerary-item">
+              <time>18:20</time>
+              <div>
+                <h3>이아 석양</h3>
+                <p>혼잡한 전망대 대신 골목 안쪽 테라스를 예약합니다.</p>
+              </div>
+            </article>
+            <article class="itinerary-item">
+              <time>20:30</time>
+              <div>
+                <h3>해산물 디너</h3>
+                <p>현지 와인과 함께 느긋한 첫 저녁을 보냅니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section packages" id="packages" aria-labelledby="packages-title">
+        <div class="section-heading">
+          <p class="eyebrow">Curated packages</p>
+          <h2 id="packages-title">여행 스타일별 패키지</h2>
+          <p>항공, 숙소, 현지 이동, 선택 경험을 한 번에 비교할 수 있습니다.</p>
+        </div>
+
+        <div class="package-grid">
+          <article class="package-card">
+            <div class="package-top">
+              <i data-lucide="utensils"></i>
+              <span>미식</span>
+            </div>
+            <h3>바르셀로나 타파스 루트</h3>
+            <p>보케리아 시장, 셰프 테이블, 까바 바 투어를 묶은 5박 일정.</p>
+            <div class="package-meta">
+              <span>5박 7일</span>
+              <strong>₩2,090,000</strong>
+            </div>
+            <button class="icon-button" type="button" aria-label="바르셀로나 패키지 저장" data-save>
+              <i data-lucide="heart"></i>
+            </button>
+          </article>
+
+          <article class="package-card">
+            <div class="package-top">
+              <i data-lucide="waves"></i>
+              <span>휴식</span>
+            </div>
+            <h3>몰디브 라군 스테이</h3>
+            <p>수상 빌라, 스노클링, 프라이빗 디너가 포함된 4박 일정.</p>
+            <div class="package-meta">
+              <span>4박 6일</span>
+              <strong>₩3,760,000</strong>
+            </div>
+            <button class="icon-button" type="button" aria-label="몰디브 패키지 저장" data-save>
+              <i data-lucide="heart"></i>
+            </button>
+          </article>
+
+          <article class="package-card">
+            <div class="package-top">
+              <i data-lucide="mountain"></i>
+              <span>자연</span>
+            </div>
+            <h3>뉴질랜드 사우스 아일랜드</h3>
+            <p>빙하 호수, 와이너리, 별 관측 숙소를 연결한 렌터카 코스.</p>
+            <div class="package-meta">
+              <span>7박 9일</span>
+              <strong>₩4,420,000</strong>
+            </div>
+            <button class="icon-button" type="button" aria-label="뉴질랜드 패키지 저장" data-save>
+              <i data-lucide="heart"></i>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section journal" id="journal" aria-labelledby="journal-title">
+        <div class="journal-copy">
+          <p class="eyebrow">Travel notes</p>
+          <h2 id="journal-title">현지에 가까워지는 가이드</h2>
+          <p>
+            숙소 위치, 이동 시간, 예약이 어려운 식당, 피해야 할 시간대를 정리해 여행 전 결정해야 할 것들을 줄입니다.
+          </p>
+        </div>
+        <div class="journal-list">
+          <a href="#booking">
+            <span>01</span>
+            <strong>첫 유럽 여행을 위한 도시 조합</strong>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+          <a href="#booking">
+            <span>02</span>
+            <strong>우기에도 만족도가 높은 휴양지</strong>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+          <a href="#booking">
+            <span>03</span>
+            <strong>가족 여행 숙소 위치 고르는 법</strong>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <div class="auth-overlay" data-auth-modal hidden>
+      <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" type="button" aria-label="로그인 창 닫기" data-login-close>
+          <i data-lucide="x"></i>
+        </button>
+
+        <div class="auth-view" data-auth-signed-out>
+          <p class="eyebrow">Member login</p>
+          <h2 id="auth-title">로그인</h2>
+          <p class="auth-copy">예약 상담과 관심 패키지를 한 곳에서 이어서 확인할 수 있습니다.</p>
+
+          <form class="auth-form" data-login-form novalidate>
+            <label>
+              <span>이메일</span>
+              <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </label>
+            <label>
+              <span>비밀번호</span>
+              <input name="password" type="password" placeholder="6자 이상 입력" autocomplete="current-password" required />
+            </label>
+            <div class="auth-row">
+              <label class="remember-check">
+                <input name="remember" type="checkbox" checked />
+                <span>로그인 유지</span>
+              </label>
+              <a href="#booking">비밀번호 찾기</a>
+            </div>
+            <p class="auth-message" role="status" data-login-message></p>
+            <button class="auth-submit" type="submit">
+              <i data-lucide="log-in"></i>
+              <span>로그인</span>
+            </button>
+          </form>
+
+          <p class="auth-note">아직 계정이 없나요? 상담 예약 후 담당자가 여행자 프로필을 만들어드립니다.</p>
+        </div>
+
+        <div class="auth-view account-view" data-auth-signed-in hidden>
+          <p class="eyebrow">My account</p>
+          <h2>환영합니다</h2>
+          <p class="auth-copy"><strong data-account-name>여행자</strong> 계정으로 로그인되어 있습니다.</p>
+          <div class="account-actions">
+            <a class="auth-secondary" href="#booking" data-login-close-link>
+              <i data-lucide="calendar-check"></i>
+              <span>상담 예약하기</span>
+            </a>
+            <button class="auth-submit" type="button" data-logout>
+              <i data-lucide="log-out"></i>
+              <span>로그아웃</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand" href="#top" aria-label="여정연구소 홈">
+          <span class="brand-mark">Y</span>
+          <span>여정연구소</span>
+        </a>
+        <p>당신의 다음 여행을 목적에 맞게 설계합니다.</p>
+      </div>
+      <form class="footer-form" data-newsletter>
+        <label for="newsletter-email">여행 뉴스레터</label>
+        <div>
+          <input id="newsletter-email" type="email" placeholder="email@example.com" required />
+          <button type="submit" aria-label="뉴스레터 신청">
+            <i data-lucide="send"></i>
+          </button>
+        </div>
+      </form>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  // Cloudflare Worker 설정 — 여정연구소
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cowork-project-2026-06-20",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // 정적 파일(공개 사이트 + 관리자 화면) 서빙
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  // 공개해도 되는 값 (anon/publishable 키)
+  "vars": {
+    "SUPABASE_URL": "https://hnwykzbebkxlaetgmsyr.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_ZqOMw4Ig0wCoefBEx0EJNQ_v8EDlkGQ",
+    "MEDIA_BUCKET": "media"
+  }
+
+  // 비밀값(DB 접속 문자열)은 코드/설정에 넣지 않고 별도 secret으로 등록:
+  //   wrangler secret put DATABASE_URL
+  // 값 형식(예): postgresql://postgres.hnwykzbebkxlaetgmsyr:[DB비밀번호]@aws-0-ap-northeast-2.pooler.supabase.com:6543/postgres
+}

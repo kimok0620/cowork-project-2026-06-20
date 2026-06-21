@@ -1,0 +1,15 @@
+{
+  "name": "cowork-project-2026-06-20",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "postgres": "^3.4.5"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>여정연구소 관리자</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <section class="admin-login" data-login-screen>
+      <div class="login-media" aria-hidden="true"></div>
+      <main class="login-panel" aria-labelledby="login-title">
+        <a class="brand" href="index.html" aria-label="여정연구소 공개 사이트">
+          <span class="brand-mark">Y</span>
+          <span>여정연구소 Admin</span>
+        </a>
+
+        <div>
+          <p class="eyebrow">Travel CMS</p>
+          <h1 id="login-title">관리자 로그인</h1>
+          <p class="login-copy">상품, 예약, 고객, 권한을 역할 기반으로 관리합니다.</p>
+        </div>
+
+        <form class="login-form" data-admin-login-form>
+          <label>
+            <span>이메일</span>
+            <input name="email" type="email" autocomplete="email" value="super@yeojeong.test" required />
+          </label>
+          <label>
+            <span>비밀번호</span>
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <p class="form-message" role="status" data-login-message></p>
+          <button class="primary-button" type="submit">
+            <i data-lucide="log-in"></i>
+            <span>로그인</span>
+          </button>
+        </form>
+
+        <div class="demo-accounts" aria-label="데모 관리자 계정">
+          <button type="button" data-demo-account="super@yeojeong.test">최고 관리자</button>
+          <button type="button" data-demo-account="editor@yeojeong.test">콘텐츠 작성자</button>
+          <button type="button" data-demo-account="booking@yeojeong.test">예약 담당자</button>
+          <button type="button" data-demo-account="finance@yeojeong.test">정산 담당자</button>
+        </div>
+      </main>
+    </section>
+
+    <div class="admin-shell" data-admin-shell hidden>
+      <aside class="sidebar">
+        <a class="brand" href="index.html" aria-label="여정연구소 공개 사이트">
+          <span class="brand-mark">Y</span>
+          <span>여정연구소</span>
+        </a>
+        <nav class="admin-nav" aria-label="관리자 메뉴" data-admin-nav></nav>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button class="menu-button" type="button" aria-label="메뉴 열기" data-menu-toggle>
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <p class="eyebrow" data-current-role>Admin</p>
+            <h1 data-view-title>대시보드</h1>
+          </div>
+          <div class="account-box">
+            <div>
+              <strong data-current-user>관리자</strong>
+              <span data-current-scope>전체 권한</span>
+            </div>
+            <button class="icon-button" type="button" aria-label="로그아웃" data-logout>
+              <i data-lucide="log-out"></i>
+            </button>
+          </div>
+        </header>
+
+        <main class="view-host" data-view-host></main>
+      </div>
+    </div>
+
+    <div class="modal-overlay" data-modal hidden>
+      <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" type="button" aria-label="닫기" data-modal-close>
+          <i data-lucide="x"></i>
+        </button>
+        <div data-modal-body></div>
+      </section>
+    </div>
+
+    <script src="admin-boot.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
